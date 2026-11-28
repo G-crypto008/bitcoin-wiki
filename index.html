@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bitcoin Wiki - Modern</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#0a0a0f;color:#fff;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+header{max-width:1200px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:'Space Grotesk';font-size:26px;font-weight:700}
+.logo span{color:#f7931a}
+nav{display:flex;gap:24px;font-size:14px;color:#aaa}
+nav a:hover{color:#fff}
+.btn{background:#f7931a;color:#000;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px}
+.hero{max-width:1200px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-family:'Space Grotesk';font-size:64px;line-height:.95;letter-spacing:-2px}
+.hero h1 em{color:#f7931a;font-style:normal}
+.hero p{color:#aaa;margin:20px 0;line-height:1.6}
+.hero-btns{display:flex;gap:12px}
+.btn2{border:1px solid #333;padding:12px 20px;border-radius:999px;font-weight:600}
+.stats{display:flex;gap:30px;margin-top:30px}
+.stats b{font-size:22px;display:block}
+.stats span{color:#777;font-size:13px}
+.price-card{background:linear-gradient(145deg,#1a1a22,#111);border:1px solid #2a2a35;border-radius:24px;padding:24px}
+.price-top{display:flex;justify-content:space-between;align-items:center}
+.coin{display:flex;align-items:center;gap:12px}
+.coin-icon{width:44px;height:44px;background:#f7931a;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
+.price{font-size:38px;font-weight:800;margin:18px 0 4px}
+.up{color:#00d68f;font-weight:700}
+.chart{height:90px;background:linear-gradient(90deg,transparent,#f7931a33);border-bottom:2px solid #f7931a;border-radius:0 0 12px 12px;display:flex;align-items:end;padding:0 10px;gap:6px;margin:16px 0}
+.chart div{flex:1;background:#f7931a;border-radius:4px 4px 0 0}
+.mini-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.mini{background:#0f0f15;padding:12px;border-radius:14px}
+.mini small{color:#888}
+.mini b{display:block;margin-top:4px}
+.section{max-width:1200px;margin:70px auto;padding:0 20px}
+.section h2{font-family:'Space Grotesk';font-size:32px;margin-bottom:6px}
+.section>p{color:#888;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#131318;border:1px solid #222;padding:22px;border-radius:20px;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#f7931a}
+.card .icon{font-size:28px;margin-bottom:12px}
+.card h3{margin-bottom:8px}
+.card p{color:#999;font-size:14px;line-height:1.5}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.why-box{background:#f7931a;color:#000;padding:30px;border-radius:24px}
+.why-box h2{font-size:36px;line-height:1.1}
+.why-box p{margin-top:12px;line-height:1.6}
+.list-box{background:#15151c;padding:30px;border-radius:24px}
+.list-box li{list-style:none;padding:12px 0;border-bottom:1px solid #222;display:flex;justify-content:space-between}
+.faq details{background:#14141a;border:1px solid #222;border-radius:14px;padding:16px 20px;margin-bottom:10px;cursor:pointer}
+.faq summary{font-weight:600}
+.faq p{color:#aaa;margin-top:10px;font-size:14px;line-height:1.6}
+footer{border-top:1px solid #222;padding:30px 0;text-align:center;color:#777;font-size:13px;margin-top:60px}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{font-size:46px}.grid{grid-template-columns:1fr 1fr}.why{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">₿ BITCOIN <span>WIKI</span></div>
+  <nav><a href="#">Learn</a><a href="#">Wallets</a><a href="#">Mining</a><a href="#">Security</a><a href="#">Community</a></nav>
+  <a class="btn" href="#">Get Started →</a>
+</header>
+
+<section class="hero">
+  <div>
+    <p style="color:#f7931a;font-weight:700;letter-spacing:1px">● WELCOME TO BITCOIN WIKI</p>
+    <h1>Money, <br><em>Reimagined.</em><br>For Everyone.</h1>
+    <p>Your complete guide to Bitcoin. From zero knowledge to running your own node. Established 2010, maintained by the community.</p>
+    <div class="hero-btns">
+      <a class="btn" href="#" style="padding:13px 22px">Start Learning →</a>
+      <a class="btn2" href="#">Explore Topics</a>
+    </div>
+    <div class="stats">
+      <div><b>12,400+</b><span>Articles</span></div>
+      <div><b>21M</b><span>Max Supply</span></div>
+      <div><b>2009</b><span>Since</span></div>
+    </div>
+  </div>
+
+  <div class="price-card">
+    <div class="price-top">
+      <div class="coin"><div class="coin-icon">₿</div><div><b>Bitcoin</b><br><small style="color:#888">BTC / USD</small></div></div>
+      <span style="background:#00d68f22;color:#00d68f;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">● LIVE</span>
+    </div>
+    <div class="price">$97,842.10</div>
+    <div><span class="up">▲ +2.84%</span> <span style="color:#888">Today</span></div>
+    <div class="chart"><div style="height:30%"></div><div style="height:45%"></div><div style="height:35%"></div><div style="height:60%"></div><div style="height:55%"></div><div style="height:80%"></div><div style="height:70%"></div><div style="height:95%"></div></div>
+    <div class="mini-row">
+      <div class="mini"><small>24h High</small><b>$98,410</b></div>
+      <div class="mini"><small>24h Low</small><b>$94,120</b></div>
+      <div class="mini"><small>Market Cap</small><b>$1.93T</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Topic Central</h2>
+  <p>Pick your path. Lahat nandito, beginner to advanced.</p>
+  <div class="grid">
+    <div class="card"><div class="icon">📚</div><h3>Learn Bitcoin</h3><p>What is Bitcoin? How does blockchain work? History, whitepaper, and basics.</p></div>
+    <div class="card"><div class="icon">👛</div><h3>Wallets</h3><p>Hot, cold, hardware, paper. Paano mag-store ng BTC ng safe.</p></div>
+    <div class="card"><div class="icon">⛏️</div><h3>Mining</h3><p>Proof-of-Work, hash rate, mining pools, at paano kumikita ang miners.</p></div>
+    <div class="card"><div class="icon">🛡️</div><h3>Security</h3><p>Private keys, seed phrase, scams, at paano iwasan ma-hack.</p></div>
+    <div class="card"><div class="icon">💱</div><h3>Trading</h3><p>Exchanges, P2P, fees, at paano bumili ng BTC sa Philippines.</p></div>
+    <div class="card"><div class="icon">⚡</div><h3>Lightning Network</h3><p>Instant, super mura na payments on top of Bitcoin.</p></div>
+    <div class="card"><div class="icon">🏛️</div><h3>Economics</h3><p>Halving, scarcity, inflation vs deflation, at bakit 21M lang.</p></div>
+    <div class="card"><div class="icon">👨‍💻</div><h3>Developers</h3><p>Run a node, build apps, Bitcoin Core, at open-source tools.</p></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="why">
+    <div class="why-box">
+      <h2>Why Bitcoin?</h2>
+      <p>Walang bangko. Walang boss. Ikaw lang may hawak ng pera mo. Bitcoin is decentralized, borderless, at hindi pwedeng i-print ng kahit sinong gobyerno.</p>
+      <p style="font-weight:700;margin-top:20px">→ Read the full story</p>
+    </div>
+    <ul class="list-box">
+      <li><span>🔓 Decentralized</span><span>→</span></li>
+      <li><span>🌍 Borderless</span><span>→</span></li>
+      <li><span>🔒 Capped at 21M</span><span>→</span></li>
+      <li><span>⚡ Fast with Lightning</span><span>→</span></li>
+      <li><span>👁️ Transparent</span><span>→</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section faq">
+  <h2>FAQ</h2>
+  <p>Pinaka-tinanong ng mga baguhan.</p>
+  <details><summary>What is Bitcoin?</summary><p>Digital money na hindi controlled ng kahit sinong bangko o gobyerno. Gumagamit ng blockchain para i-record lahat ng transactions.</p></details>
+  <details><summary>Magkano kailangan para magsimula?</summary><p>Kahit ₱100 lang pwede. Hindi kailangan bumili ng buong 1 BTC. Nabibili sya ng pa-fraction, ang tawag ay Satoshis.</p></details>
+  <details><summary>Safe ba ang Bitcoin?</summary><p>Safe kung ikaw mismo mag-iingat ng private keys mo. Never share your seed phrase kahit kanino.</p></details>
+  <details><summary>Saan ako bibili sa Pinas?</summary><p>Sa mga licensed exchanges, P2P, o Bitcoin ATM. Always check kung legit at may KYC.</p></details>
+</section>
+
+<footer>
+  Bitcoin Wiki • Maintained by the Community • Est. April 14, 2010<br><br>
+  <a href="#">About</a> • <a href="#">Help</a> • <a href="#">Bitcoin.org</a> • <a href="#">Forums</a>
+</footer>
+
+</body>
+  </html>
