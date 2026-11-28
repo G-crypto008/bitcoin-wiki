@@ -102,7 +102,8 @@ footer{border-top:1px solid #222;padding:30px 0;text-align:center;color:#777;fon
 <section class="section">
   <h2>Topic Central</h2>
   <p>Pick your path. Lahat nandito, beginner to advanced.</p>
-  <div class="grid">
+    <input id="searchInput" onkeyup="searchTopic()" placeholder="🔍 Search topics... ex: wallet, mining, trading" style="width:100%;padding:14px 18px;border-radius:999px;border:1px solid #333;background:#131318;color:#fff;font-size:15px;margin-bottom:20px;outline:none">
+  <div class="grid" id= topGrid>
     <div class="card"><div class="icon">📚</div><h3>Learn Bitcoin</h3><p>What is Bitcoin? How does blockchain work? History, whitepaper, and basics.</p></div>
     <div class="card"><div class="icon">👛</div><h3>Wallets</h3><p>Hot, cold, hardware, paper. Paano mag-store ng BTC ng safe.</p></div>
     <div class="card"><div class="icon">⛏️</div><h3>Mining</h3><p>Proof-of-Work, hash rate, mining pools, at paano kumikita ang miners.</p></div>
@@ -167,6 +168,14 @@ async function loadPrice(){
 }
 loadPrice();
 setInterval(loadPrice, 60000);
+  function searchTopic(){
+  let input = document.getElementById('searchInput').value.toLowerCase();
+  let cards = document.querySelectorAll('#topicGrid .card');
+  cards.forEach(card => {
+    let text = card.innerText.toLowerCase();
+    card.style.display = text.includes(input) ? 'block' : 'none';
+  });
+  }
 </script>
 
 </body>
