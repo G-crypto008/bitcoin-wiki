@@ -60,7 +60,11 @@ Made for Filipino beginners. Kahit ₱100 lang pwede ka magsimula. Hindi kailang
 
 ## 📄 License
 
-Maintained by the Community • Est. 2010
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+Maintained by g-crypto008 • For Filipinos all over the globe • Est. 2026 
 
 ---
 
