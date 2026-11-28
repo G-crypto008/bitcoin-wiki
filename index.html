@@ -104,7 +104,7 @@ footer{border-top:1px solid #222;padding:30px 0;text-align:center;color:#777;fon
   <p>Pick your path. Lahat nandito, beginner to advanced.</p>
     <div style="display:flex; gap:8px; margin-bottom:20px;">
   <input id="searchInput" placeholder="🔍 Search topics... ex: wallet, mining, trading" style="flex:1; padding:14px; border-radius:12px; border:1px solid #333; background:#1a1a1a; color:white;">
-  <button onclick="searchTopic()" style="padding:14px 20px; background:#f7931a; color:white; border:none; border-radius:12px; font-weight:bold;">Search</button>
+  <button onclick="searchTopic2()" style="padding:14px 20px; background:#f7931a; color:white; border:none; border-radius:12px; font-weight:bold;">Search</button>
     </div>
   <div class="grid" id= topGrid>
     <div class="card"><div class="icon">📚</div><h3>Learn Bitcoin</h3><p>What is Bitcoin? How does blockchain work? History, whitepaper, and basics.</p></div>
@@ -184,6 +184,19 @@ setInterval(loadPrice, 60000);
   });
 }
 document.getElementById('searchInput').addEventListener('input', searchTopic);
+<script>
+  <script>
+function searchTopic2(){
+  let input = document.getElementById('searchInput').value.toLowerCase().trim();
+  let cards = document.querySelectorAll('#topicGrid .card');
+  cards.forEach(card => {
+    let h3 = card.querySelector('h3');
+    if(!h3) return;
+    let text = h3.innerText.toLowerCase();
+    card.style.display = text.includes(input) ? '' : 'none';
+  });
+}
+document.getElementById('searchInput').addEventListener('input', searchTopic2);
 </script>
 
 </body>
