@@ -186,6 +186,7 @@ setInterval(loadPrice, 60000);
 document.getElementById('searchInput').addEventListener('input', searchTopic);
 </script>
 <script>
+  document.querySelectorAll('#topicGrid .card').forEach(c => document.getElementById('topicGrid').appendChild(c));
 function searchTopic2(){
   let input = document.getElementById('searchInput').value.toLowerCase().trim();
   let cards = document.querySelectorAll('#topicGrid .card');
