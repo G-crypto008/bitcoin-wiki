@@ -175,7 +175,7 @@ setInterval(loadPrice, 60000);
   let input = document.getElementById('searchInput').value.toLowerCase().trim();
   let cards = document.querySelectorAll('#topicGrid .card');
   cards.forEach(card => {
-    let text = card.innerText.toLowerCase();
+    let text = card.querySelector('h3').innerText.toLowerCase();
     if(text.includes(input)){
       card.style.display = '';
     } else {
