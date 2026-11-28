@@ -46,7 +46,13 @@ Your complete guide to Bitcoin. From zero knowledge to running your own node. Be
 3. Click any card to explore
 4. Check live BTC price on top
 
-## Filipinos all over the globe
+## ## 🇵🇭 Filipinos all over the globe
+
+Made for Filipinos worldwide - from Manila to Dubai, from New York to Singapore or any part of the world
+
+Kahit nasaan ka, kahit ₱100 lang pwede ka magsimula. Hindi kailangan bumili ng buong 1 BTC.
+
+> Never share your seed phrase kahit kanino.
 
 Made for Filipino beginners. Kahit ₱100 lang pwede ka magsimula. Hindi kailangan bumili ng buong 1 BTC.
 
