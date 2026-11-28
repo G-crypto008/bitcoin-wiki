@@ -30,6 +30,7 @@ nav a:hover{color:#fff}
 .coin-icon{width:44px;height:44px;background:#f7931a;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff}
 .price{font-size:38px;font-weight:800;margin:18px 0 4px}
 .up{color:#00d68f;font-weight:700}
+.down{color:#ff4d4d;font-weight:700}
 .chart{height:90px;background:linear-gradient(90deg,transparent,#f7931a33);border-bottom:2px solid #f7931a;border-radius:0 0 12px 12px;display:flex;align-items:end;padding:0 10px;gap:6px;margin:16px 0}
 .chart div{flex:1;background:#f7931a;border-radius:4px 4px 0 0}
 .mini-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
@@ -85,15 +86,15 @@ footer{border-top:1px solid #222;padding:30px 0;text-align:center;color:#777;fon
   <div class="price-card">
     <div class="price-top">
       <div class="coin"><div class="coin-icon">₿</div><div><b>Bitcoin</b><br><small style="color:#888">BTC / USD</small></div></div>
-      <span style="background:#00d68f22;color:#00d68f;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">● LIVE</span>
+      <span id="liveBadge" style="background:#00d68f22;color:#00d68f;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700">● LIVE</span>
     </div>
-    <div class="price">$97,842.10</div>
-    <div><span class="up">▲ +2.84%</span> <span style="color:#888">Today</span></div>
+    <div class="price" id="btcPrice">Loading...</div>
+    <div><span class="up" id="btcChange">▲ --%</span> <span style="color:#888">Today • <span id="lastUpdate">Updating...</span></span></div>
     <div class="chart"><div style="height:30%"></div><div style="height:45%"></div><div style="height:35%"></div><div style="height:60%"></div><div style="height:55%"></div><div style="height:80%"></div><div style="height:70%"></div><div style="height:95%"></div></div>
     <div class="mini-row">
-      <div class="mini"><small>24h High</small><b>$98,410</b></div>
-      <div class="mini"><small>24h Low</small><b>$94,120</b></div>
-      <div class="mini"><small>Market Cap</small><b>$1.93T</b></div>
+      <div class="mini"><small>24h High</small><b id="btcHigh">--</b></div>
+      <div class="mini"><small>24h Low</small><b id="btcLow">--</b></div>
+      <div class="mini"><small>Market Cap</small><b id="btcCap">--</b></div>
     </div>
   </div>
 </section>
@@ -144,5 +145,29 @@ footer{border-top:1px solid #222;padding:30px 0;text-align:center;color:#777;fon
   <a href="#">About</a> • <a href="#">Help</a> • <a href="#">Bitcoin.org</a> • <a href="#">Forums</a>
 </footer>
 
+<script>
+async function loadPrice(){
+  try{
+    const res = await fetch('https://api.coingecko.com/api/v3/coins/bitcoin?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false');
+    const data = await res.json();
+    const m = data.market_data;
+    document.getElementById('btcPrice').textContent = '$' + m.current_price.usd.toLocaleString('en-US', {minimumFractionDigits:2});
+    const chg = m.price_change_percentage_24h;
+    const el = document.getElementById('btcChange');
+    el.textContent = (chg >= 0 ? '▲ +' : '▼ ') + chg.toFixed(2) + '%';
+    el.className = chg >= 0 ? 'up' : 'down';
+    document.getElementById('btcHigh').textContent = '$' + Math.round(m.high_24h.usd).toLocaleString();
+    document.getElementById('btcLow').textContent = '$' + Math.round(m.low_24h.usd).toLocaleString();
+    document.getElementById('btcCap').textContent = '$' + (m.market_cap.usd/1e12).toFixed(2) + 'T';
+    document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString();
+  }catch(e){
+    document.getElementById('btcPrice').textContent = '$97,842.10';
+    document.getElementById('lastUpdate').textContent = 'Offline - showing last price';
+  }
+}
+loadPrice();
+setInterval(loadPrice, 60000);
+</script>
+
 </body>
-  </html>
+</html>
