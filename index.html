@@ -169,13 +169,18 @@ async function loadPrice(){
 loadPrice();
 setInterval(loadPrice, 60000);
   function searchTopic(){
-  let input = document.getElementById('searchInput').value.toLowerCase();
+  let input = document.getElementById('searchInput').value.toLowerCase().trim();
   let cards = document.querySelectorAll('#topicGrid .card');
   cards.forEach(card => {
     let text = card.innerText.toLowerCase();
-    card.style.display = text.includes(input) ? 'block' : 'none';
+    if(text.includes(input)){
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
   });
-  }
+}
+document.getElementById('searchInput').addEventListener('input', searchTopic);
 </script>
 
 </body>
